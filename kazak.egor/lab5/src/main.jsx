@@ -1,5 +1,4 @@
 import * as React from 'react';
-import {useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {books} from './books.js';
 import './styles.css';
@@ -27,7 +26,7 @@ function TreeLevel({data, level}) {
 }
 
 function TreeBranch({name, data, level}) {
-  const [expanded, setExpanded] = useState(true);
+  const [expanded, setExpanded] = React.useState(true);
 
   return (
     <li data-testid="tree-branch">
@@ -68,4 +67,4 @@ function App() {
 }
 
 const rootElement = document.querySelector('[data-testid="app"]');
-createRoot(rootElement).render(React.createElement(App));
+createRoot(rootElement).render(<App />);
