@@ -15,8 +15,6 @@ const demoMovies = [
 
 const storageKey = 'lab28-movies';
 const movieForm = document.getElementById('movie-form');
-const titleInput = document.getElementById('movie-title');
-const directorInput = document.getElementById('movie-director');
 const movieList = document.getElementById('movie-list');
 const statusMessage = document.getElementById('status');
 let busy = false;
@@ -77,16 +75,10 @@ async function updateMovies(change) {
   });
 
   try {
-    await new Promise((resolve, reject) => {
-      setTimeout(() => {
-        try {
-          change();
-          resolve();
-        } catch (error) {
-          reject(error);
-        }
-      }, 300);
+    await new Promise((resolve) => {
+      setTimeout(resolve, 300);
     });
+    change();
     const saved = saveMovies();
     renderMovies();
     statusMessage.textContent = saved
@@ -191,8 +183,9 @@ function renderMovies() {
 
 movieForm.addEventListener('submit', async (event) => {
   event.preventDefault();
-  const title = titleInput.value.trim();
-  const director = directorInput.value.trim();
+  const formData = new FormData(movieForm);
+  const title = formData.get('title').trim();
+  const director = formData.get('director').trim();
   if (!title || !director) {
     statusMessage.textContent = 'Введите название фильма и режиссёра.';
     return;
