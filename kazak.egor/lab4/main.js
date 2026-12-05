@@ -40,7 +40,6 @@ function loadMovies() {
       ) {
         throw new Error('Некорректные данные.');
       }
-      // JSON хранит только поля. Создаём экземпляры заново, чтобы восстановить методы.
       return data.map(
         (film) => new Movie(film.title, film.director, film.actors),
       );
@@ -63,7 +62,6 @@ function saveMovies() {
   }
 }
 
-// Все изменения из интерфейса проходят через одну асинхронную функцию.
 async function updateMovies(change) {
   if (busy) {
     return false;
